@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const editor=$('#editor'),status=$('#status'),save=$('#save'),login=$('#login'),loginStatus=$('#loginStatus');
+const appearance=window.JinAppearance;
 let doc=null, dirty=false, busy=false, selected=null, tab='projects';
 function node(tag,attrs={},...children){
  const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k in e)e[k]=v;else e.setAttribute(k,v)}
@@ -57,9 +58,52 @@ function projects(){
  w.gallery.forEach((g,i)=>{g.ko??={};const card=media(g,'key','이미지 '+(i+1));card.append(node('div',{class:'actions'},btn('↑',()=>move(w.gallery,i,-1),'',!i),btn('↓',()=>move(w.gallery,i,1),'',i===w.gallery.length-1),btn('삭제',()=>{w.gallery.splice(i,1);mark();render()},'danger')),field(g,'caption','캡션'),field(g.ko,'caption','한국어 캡션'));gallery.append(card)});
  panel.append(node('div',{class:'head'},node('h2',{text:'추가 이미지'}),btn('+ 이미지 추가',()=>{w.gallery.push({key:'',caption:'',ko:{}});mark();render()})),gallery);editor.append(panel);
 }
+function design(){
+ const t=doc.theme=appearance.normalize(doc.theme),l=doc.layout=appearance.normalizeLayout(doc.layout);
+ const sample=node('div',{class:'design-sample'},node('div',{class:'sample-top'},'PORTFOLIO',node('span',{text:'WORK / ABOUT'})),node('div',{class:'sample-art'},...doc.profile.projects.filter(w=>w.published!==false).slice(0,3).map(w=>thumbnail(w.cover,'sample-image'))),node('div',{class:'sample-name',text:doc.profile.name||'Your Name'}),node('div',{class:'sample-bottom'},node('p',{text:doc.profile.intro||'Your creative portfolio'}),node('span',{class:'sample-accent',text:'View project ↗'})));
+ const feedback=node('p',{class:'muted contrast-note'});
+ function update(){appearance.apply(t,sample);const c=appearance.contrast(t.paper,t.ink);feedback.textContent='텍스트 대비 '+c.toFixed(1)+':1'+(c<4.5?' · 읽기 쉽도록 배경과 글자색의 대비를 높여 주세요.':' · 읽기 좋은 대비입니다.');feedback.classList.toggle('low-contrast',c<4.5);mark()}
+ function colorField(key,label){
+  const picker=node('input',{type:'color',value:t[key],ariaLabel:label+' 색상 선택'});
+  const hex=node('input',{type:'text',value:t[key],maxLength:7,ariaLabel:label+' HEX 코드',oninput:e=>{if(/^#[0-9a-f]{6}$/i.test(e.target.value)){t[key]=e.target.value;picker.value=t[key];e.target.setCustomValidity('');update()}else e.target.setCustomValidity('HEX 색상 코드를 입력하세요 (예: #244de2).')},onblur:()=>{hex.value=t[key];hex.setCustomValidity('')}});
+  picker.oninput=()=>{t[key]=picker.value;hex.value=t[key];hex.setCustomValidity('');update()};
+  return node('div',{class:'color-field'},node('label',{text:label}),node('div',{class:'color-inputs'},picker,hex));
+ }
+ function choice(owner,key,label,options){
+  const select=node('select',{ariaLabel:label,onchange:e=>{owner[key]=typeof owner[key]==='number'?Number(e.target.value):e.target.value;update()}});
+  if(!options.some(([v])=>String(v)===String(owner[key])))options=[[owner[key],'현재 설정'],...options];
+  options.forEach(([v,label])=>select.append(node('option',{value:String(v),text:label})));select.value=String(owner[key]);
+  return node('label',{class:'design-select'},label,select);
+ }
+ const fonts=Object.entries(appearance.FONTS).map(([k,v])=>[k,v.label]);
+ const presets=node('div',{class:'presets'},...appearance.PRESETS.map(p=>node('button',{class:'preset',type:'button',onclick:()=>{const {name,...values}=p;Object.assign(t,values);mark();render()}},node('span',{class:'palette'},...['paper','ink','accent'].map(k=>{const dot=node('span');dot.style.backgroundColor=p[k];return dot})),node('span',{text:p.name}))));
+ const radius=node('input',{type:'range',min:0,max:48,step:1,value:t.radius,ariaLabel:'이미지 모서리',oninput:e=>{t.radius=Number(e.target.value);radiusValue.textContent=t.radius+'px';update()}});
+ const radiusValue=node('span',{text:t.radius+'px',class:'range-value'});
+ const colorPanel=node('div',{class:'panel'},node('div',{class:'head'},node('h2',{text:'테마 & 색상'}),btn('기본 디자인으로 복원',()=>{if(confirm('색상, 글꼴, 레이아웃을 Original Cyan으로 되돌릴까요? 저장 전에는 공개 사이트가 변경되지 않습니다.')){doc.theme={...appearance.DEFAULT};doc.layout={...appearance.LAYOUT};mark();render()}})),node('p',{class:'muted',text:'원하는 팔레트를 선택하거나 HEX 코드를 직접 입력하세요.'}),presets,node('div',{class:'color-grid'},colorField('paper','배경색'),colorField('ink','텍스트 색상'),colorField('accent','포인트 색상')),feedback);
+ const fontPanel=node('div',{class:'panel'},node('h2',{text:'글꼴'}),node('div',{class:'design-fields'},choice(t,'font','제목 / 큰 이름',fonts),choice(t,'bodyFont','본문 / 메뉴',fonts),choice(t,'labelFont','캡션 / 작은 라벨',fonts)));
+ const layoutPanel=node('div',{class:'panel'},node('h2',{text:'레이아웃 & 이미지'}),node('div',{class:'design-fields'},choice(l,'hero','홈 첫 화면',appearance.HERO),choice(l,'work','작품 목록 스타일',appearance.WORK),choice(l,'nav','상단 메뉴 배치',appearance.NAV),choice(l,'detail','작품 상세 레이아웃',appearance.DETAILS),choice(t,'fit','이미지 맞춤',[['cover','채우기 · 일부 잘릴 수 있음'],['contain','전체 표시 · 원본 비율 유지']]),node('label',{class:'design-select'},node('span',{},'이미지 모서리 ',radiusValue),radius)),node('label',{class:'check'},node('input',{type:'checkbox',checked:t.motion,onchange:e=>{t.motion=e.target.checked;update()}}),'페이지 전환 / 애니메이션 사용'));
+ appearance.apply(t,sample);let c=appearance.contrast(t.paper,t.ink);feedback.textContent='텍스트 대비 '+c.toFixed(1)+':1'+(c<4.5?' · 대비를 높여 주세요.':' · 읽기 좋은 대비입니다.');feedback.classList.toggle('low-contrast',c<4.5);
+ editor.append(node('div',{class:'design-layout'},node('div',{class:'design-controls'},colorPanel,fontPanel,layoutPanel),node('div',{class:'design-preview'},node('div',{class:'panel'},node('div',{class:'head'},node('h2',{text:'스타일 미리보기'})),node('p',{class:'muted',text:'색상과 폰트는 여기서 바로 확인하고 전체 레이아웃은 아래 미리보기로 확인하세요.'}),sample,btn('실제 페이지 미리보기 ↗',openPreview,'primary')))));
+}
+const previewDialog=$('#previewDialog'),previewFrame=$('#previewFrame');
+function openPreview(){
+ if(!doc)return;
+ const d=structuredClone(doc);
+ d.profile.projects=d.profile.projects.filter(w=>w.published!==false);
+ d.images=Object.fromEntries(Object.entries(d.images).map(([k,v])=>[k,v.startsWith('storage:')?'/api/media?path='+encodeURIComponent(v.slice(8)):'/'+v]));
+ previewFrame.onload=()=>previewFrame.contentWindow.postMessage({type:'jin-preview',document:d},location.origin);
+ previewFrame.src='/admin/preview.html?v='+Date.now();
+ if(!previewDialog.open)previewDialog.showModal();
+}
+$('#previewButton').onclick=openPreview;
+$('#closePreview').onclick=()=>previewDialog.close();
+$('#desktopPreview').onclick=()=>{previewFrame.classList.remove('mobile-preview');$('#desktopPreview').classList.add('active');$('#mobilePreview').classList.remove('active')};
+$('#mobilePreview').onclick=()=>{previewFrame.classList.add('mobile-preview');$('#mobilePreview').classList.add('active');$('#desktopPreview').classList.remove('active')};
+previewDialog.addEventListener('close',()=>{previewFrame.onload=null;previewFrame.removeAttribute('src')});
 function render(){
- editor.replaceChildren();$('#pageTitle').textContent={projects:'Projects',about:'About',contact:'Contact'}[tab];document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ editor.replaceChildren();$('#pageTitle').textContent={projects:'Projects',about:'About',contact:'Contact',design:'Design'}[tab];document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
  if(tab==='projects')projects();
+ if(tab==='design')design();
  if(tab==='about')editor.append(node('div',{class:'panel'},node('h2',{text:'프로필 정보'}),fields(doc.profile,aboutLabels),translations(doc.profile,aboutLabels),node('div',{class:'media-grid'},media(doc.profile,'avatar','프로필 사진'))));
  if(tab==='contact')editor.append(node('div',{class:'panel'},node('h2',{text:'연락처'}),fields(doc.profile,{email:'이메일',social:'SNS / 포트폴리오 링크 (https://)',resume:'이력서 링크 (https://)'})));
 }

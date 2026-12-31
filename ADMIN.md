@@ -10,3 +10,6 @@ The live site loads its published content from `/api/content`. The original rend
 - The existing Vercel production environment uses SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and ADMIN_UID. Never add a service-role key to the frontend.
 - Login sessions last up to one hour; sign in again in a separate tab if a session expires before saving.
 - Unit tests: `node --test tests/portfolio.test.cjs`.
+
+## Design editor
+The Design tab edits the public background, text and accent colors, independent title/body/caption font families, home/list/navigation/detail layouts, image fit/radius and motion. It uses allow-listed fonts and setting values. The original Cyan theme remains the default. The Preview dialog renders the same portfolio renderer in a same-origin iframe using unsaved editor data, with desktop/mobile width options; it includes only published projects. No database migration is needed because appearance is stored in the existing protected content document.
