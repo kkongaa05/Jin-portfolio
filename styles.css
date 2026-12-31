@@ -611,3 +611,7 @@ body #site main .np-out,body #site main .np-out *{display:none!important}
 :root{--paper:#244de2;--ink:#f6faf8;--accent:#f9f061;--onAccent:#111111;--head:var(--tall);--fit:cover;--r:0px}
 .inspect:has(img[src$="-blank.svg"]) { pointer-events:none; }
 .inspect:has(img[src$="-blank.svg"]) .enlarge { display:none }
+
+.hero3 img[src$="night-bloom.webp"] { object-fit:contain; background:#343434 }
+.plate:has(img[src$="night-bloom.webp"]) { overflow:hidden }
+.plate img[src$="night-bloom.webp"] { object-fit:cover; scale:1.75; transform-origin:57% 28% }
