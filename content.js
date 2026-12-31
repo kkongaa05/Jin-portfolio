@@ -1,180 +1,20 @@
-window.YDC_DATA = {
-  "id": "Y064",
-  "profile": {
-    "avatar": "",
-    "education": "",
-    "experience": "",
-    "social": "",
-    "resume": "",
-    "sample": false,
-    "name": "Alice Kim",
-    "role": "Print designer",
-    "city": "Paris, FR",
-    "email": "alice.kim@example.com",
-    "intro": "Prints for walls and hands.",
-    "about": "I test lettering from across the street and again at arm’s length. Each edition starts with a two-colour proof.",
-    "skills": "Graphic design · Print designer · Art direction",
-    "projects": [
-      {
-        "id": "w064-0",
-        "title": "Night Bloom",
-        "discipline": "Surface Pattern Design",
-        "role": "Pattern Designer",
-        "year": "2026",
-        "credit": "Botanical illustration",
-        "summary": "Poppies and orchids on charcoal.",
-        "cover": "work-01-cover",
-        "alt": "Orange and coral poppies, pale orchids and green leaves on a charcoal ground",
-        "detail": "work-01-detail",
-        "caption": "Night Bloom / Brushwork detail",
-        "problem": "How can a dense floral pattern leave room for the eye to rest?",
-        "decision": "I left pockets of charcoal between the flowers and echoed the fine lines of the petals in rows of short brushstrokes.",
-        "result": "From a distance, the orange poppies lead the eye across the pattern. Up close, individual brushstrokes come into focus.",
-        "link": "",
-        "gallery": [],
-        "reflection": "",
-        "ko": {
-          "title": "Night Bloom",
-          "discipline": "서피스 패턴 디자인",
-          "role": "패턴 디자이너",
-          "credit": "보태니컬 일러스트레이션",
-          "summary": "짙은 차콜 위에 핀 양귀비와 난초",
-          "alt": "짙은 회색 바탕에 주황빛과 산호색 양귀비, 연한 난초와 초록 잎이 어우러진 패턴",
-          "caption": "Night Bloom / 꽃잎의 붓결",
-          "problem": "꽃이 빼곡한 패턴 안에서 시선이 쉬어 갈 공간을 어떻게 만들 수 있을까?",
-          "decision": "꽃 사이사이에 짙은 회색 바탕을 남기고, 꽃잎의 가느다란 결을 따라 짧은 붓질을 나란히 반복했다.",
-          "result": "멀리서는 주황빛 양귀비를 따라 시선이 흐르고, 가까이에서는 꽃잎을 그린 붓결 하나하나가 드러난다."
-        }
-      },
-      {
-        "id": "w064-1",
-        "title": "Torn Edge",
-        "discipline": "Visual research",
-        "role": "Print designer",
-        "year": "2025",
-        "credit": "Independent study",
-        "summary": "The second read.",
-        "cover": "work-02-cover",
-        "alt": "",
-        "detail": "work-02-detail",
-        "caption": "The crop   /   Torn Edge",
-        "problem": "How does the reading change when the same subject fills the frame?",
-        "decision": "I compared a full view with a tighter crop. The smaller details set the position of the caption.",
-        "result": "A reference pair for the next graphic design study.",
-        "link": "",
-        "gallery": [],
-        "reflection": "",
-        "ko": {
-          "title": "Torn Edge",
-          "alt": "",
-          "discipline": "시각 연구",
-          "role": "그래픽 디자이너",
-          "credit": "개인 연구",
-          "summary": "두 번째로 읽을 내용",
-          "problem": "같은 주제를 화면에 가득 채우면 읽는 방식이 어떻게 달라질까요?",
-          "decision": "전체와 좁게 자른 장면을 비교하고, 세부가 덜 가려지도록 캡션 위치를 정했습니다.",
-          "result": "다음 그래픽 디자인 작업의 기준이 되는 두 장면을 골랐습니다.",
-          "caption": "프레임   /   Torn Edge"
-        }
-      },
-      {
-        "id": "w064-2",
-        "title": "Wheatpaste",
-        "discipline": "Art direction",
-        "role": "Print designer",
-        "year": "2025",
-        "credit": "Independent study",
-        "summary": "Ink on a folded sheet.",
-        "cover": "work-03-cover",
-        "alt": "",
-        "detail": "work-03-detail",
-        "caption": "The sequence   /   Wheatpaste",
-        "problem": "What must survive the move from a wide layout to a phone?",
-        "decision": "I fixed one point of attention, then rebuilt the sequence in a tall format around that point.",
-        "result": "A horizontal opening and a vertical follow-up for Ink Field.",
-        "link": "",
-        "gallery": [],
-        "reflection": "",
-        "ko": {
-          "title": "Wheatpaste",
-          "alt": "",
-          "discipline": "아트 디렉션",
-          "role": "그래픽 디자이너",
-          "credit": "개인 연구",
-          "summary": "접힌 종이 위의 잉크",
-          "problem": "가로 지면을 모바일로 바꿀 때 무엇을 유지해야 할까요?",
-          "decision": "시선을 모을 한 지점을 정한 뒤 그 지점을 중심으로 세로 화면의 흐름을 다시 구성했습니다.",
-          "result": "Ink Field의 가로 도입부와 세로 후속 장면을 완성했습니다.",
-          "caption": "사진의 순서   /   Wheatpaste"
-        }
-      },
-      {
-        "id": "w064-3",
-        "title": "Block Party",
-        "discipline": "Graphic design",
-        "role": "Print designer",
-        "year": "2024",
-        "credit": "Independent study",
-        "summary": "Type at street scale.",
-        "cover": "work-04-cover",
-        "alt": "",
-        "detail": "work-04-detail",
-        "caption": "The application   /   Block Party",
-        "problem": "All of the information looked equally loud from across the street.",
-        "decision": "I reduced the first read to one line and kept the second read inside a consistent margin.",
-        "result": "A poster hierarchy that also works at postcard size.",
-        "link": "",
-        "gallery": [],
-        "reflection": "",
-        "ko": {
-          "title": "Block Party",
-          "alt": "",
-          "discipline": "그래픽 디자인",
-          "role": "그래픽 디자이너",
-          "credit": "개인 연구",
-          "summary": "거리에서 읽는 활자",
-          "problem": "길 건너에서 보면 모든 정보가 같은 강도로 보였습니다.",
-          "decision": "먼저 읽을 내용을 한 줄로 줄이고, 자세한 정보는 일정한 여백 안에 모았습니다.",
-          "result": "엽서 크기에도 적용할 수 있는 포스터 정보 위계를 만들었습니다.",
-          "caption": "적용 장면   /   Block Party"
-        }
-      }
-    ],
-    "ko": {
-      "name": "Alice Kim",
-      "city": "Paris, FR",
-      "role": "그래픽 디자이너",
-      "intro": "벽에 붙이고 손에 쥐는 인쇄물을 만듭니다.",
-      "about": "길 건너와 팔 길이 거리에서 레터링을 확인합니다. 모든 작업은 두 가지 잉크로 찍은 교정쇄에서 시작합니다.",
-      "skills": "그래픽 디자인 · 그래픽 디자이너 · 아트 디렉션"
-    }
-  },
-  "theme": {
-    "paper": "#244de2",
-    "ink": "#f6faf8",
-    "accent": "#f9f061",
-    "font": "tall",
-    "radius": 0,
-    "motion": true,
-    "fit": "cover"
-  },
-  "images": {
-    "work-01-cover": "images/night-bloom.webp",
-    "work-01-detail": "images/night-bloom.webp",
-    "work-02-cover": "images/work-02-cover-blank.svg",
-    "work-02-detail": "images/work-02-detail-blank.svg",
-    "work-03-cover": "images/work-03-cover-blank.svg",
-    "work-03-detail": "images/work-03-detail-blank.svg",
-    "work-04-cover": "images/work-04-cover-blank.svg",
-    "work-04-detail": "images/work-04-detail-blank.svg"
-  },
-  "layout": {
-    "hero": 18,
-    "work": 5,
-    "nav": 1,
-    "detail": "Q",
-    "flavor": 4
-  },
-  "language": "en",
-  "bilingual": true
-};
+(async()=>{
+ const root=document.getElementById('site');
+ try{
+  const response=await fetch('/api/content',{cache:'no-store'});
+  if(!response.ok)throw Error('Content unavailable');
+  const data=await response.json();
+  if(!Array.isArray(data.profile?.projects))throw Error('Invalid content');
+  window.YDC_DATA=data;
+  if(!data.profile.projects.length){
+   const p=data.profile;
+   root.style.cssText='min-height:100vh;display:grid;place-content:center;padding:8vw;text-align:center;background:#244de2;color:#f6faf8';
+   const h=document.createElement('h1');h.textContent=p.name;h.style.fontSize='clamp(48px,10vw,120px)';
+   const info=document.createElement('p');info.textContent=p.intro;
+   const about=document.createElement('p');about.textContent=p.about;
+   const mail=document.createElement('a');mail.textContent=p.email||'';mail.href='mailto:'+p.email;
+   root.append(h,info,about,mail);return;
+  }
+  const script=document.createElement('script');script.src='/portfolio.js';script.onerror=()=>{root.textContent='Unable to load portfolio. Please refresh.'};document.body.append(script);
+ }catch{root.textContent='Unable to load portfolio. Please refresh.';}
+})();
